@@ -6,21 +6,28 @@ Spuštění:  uv run day_01/solution.py            (input.txt)
 
 import sys
 from pathlib import Path
+from collections import Counter
 
 
 def parse(text: str) -> list[str]:
     """Převede surový vstup na datovou strukturu pro obě části."""
+    
     return text.strip().splitlines()
 
 
 def part1(data: list[str]) -> int:
     """Vyřeší první část úlohy."""
-    return 0
-
+    data_len_items = Counter(data)
+    slovnik_dat = dict(data_len_items)
+    dat = list(dict(sorted(slovnik_dat.items(), key=lambda x: x[1], reverse=True)).keys())
+    return int(dat[0])*int(dat[1])*int(dat[2])
 
 def part2(data: list[str]) -> int:
     """Vyřeší druhou část úlohy."""
-    return 0
+    data_len_items = Counter(data)
+    slovnik_dat = dict(data_len_items)
+    dat = list(dict(sorted(slovnik_dat.items(), key=lambda x: x[1], reverse=False)).keys())
+    return int(dat[0])*int(dat[1])*int(dat[2])
 
 
 def main() -> None:

@@ -53,3 +53,21 @@ V tomto seznamu jsou tři nejčastější ID **76, 57 a 43**. To určitě budou 
 Analyzuj svůj seznam ID. **Kolik vyjde součin tří ID, která se v seznamu vyskytují nejčastěji?**
 
 > Pozn. k překladu: v ukázce se 57 vyskytuje 6×, 43 a 76 shodně 4× a 78 jen 3×. Násobí se tedy samotná ID čísla, ne jejich počty výskytů.
+
+*První polovina hádanky je hotová! Získáváš jednu zlatou hvězdu: \**
+
+---
+
+## Část 2
+
+Fungovalo to perfektně! Elfové rychle najdou všechny vynálezy, aparáty a udělátka, které potřebují.
+
+Zatímco se nakládají do vlaku, jdeš pomoct elfům, kteří hledají zbývající tři druhy věcí: „cosi“, „tentononc“ a **šroubky**. Jedna elfka si matně vzpomíná, jak si její dědeček stěžoval, že musel přejít celou kůlnu pokaždé, když potřeboval tentononc, cosi nebo šroubek, protože od každého z nich bylo vždycky **tak málo kontejnerů**.
+
+Tentokrát musíš najít **tři nejméně častá ID v seznamu**. V ukázkovém seznamu výše jsou tři nejméně častá ID **45, 78 a 55**; jejich vynásobením dostaneš **193050**.
+
+## Úkol (část 2)
+
+Znovu analyzuj svůj seznam ID. **Kolik vyjde součin tří ID, která se v seznamu vyskytují nejméně často?**
+
+> Pozn. k překladu: v ukázce se 55 vyskytuje 1×, 45 2× a 78 3×. Opět se násobí samotná ID, ne počty výskytů.
