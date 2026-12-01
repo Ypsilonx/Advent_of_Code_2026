@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+# Vstupy AoC se podle pravidel autora nemají publikovat
+day_*/input.txt
