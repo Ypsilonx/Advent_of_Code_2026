@@ -7,20 +7,52 @@ Spuštění:  uv run day_02/solution.py            (input.txt)
 import sys
 from pathlib import Path
 
-
-def parse(text: str) -> list[str]:
-    """Převede surový vstup na datovou strukturu pro obě části."""
-    return text.strip().splitlines()
+COLORS = "roygbv"
+"""Pořadí barev kontrolních bodů, které se donekonečna opakuje."""
 
 
-def part1(data: list[str]) -> int:
-    """Vyřeší první část úlohy."""
-    return 0
+def parse(text: str) -> str:
+    """Vrátí program robota jako řetězec písmen barev."""
+    return text.strip()
 
 
-def part2(data: list[str]) -> int:
-    """Vyřeší druhou část úlohy."""
-    return 0
+def step(current: int, target: int) -> int:
+    """Vrátí vzdálenost z barvy `current` k nejbližší další barvě `target` (indexy v COLORS).
+
+    Výsledek je vždy 1–6: stejná barva znamená celé kolečko (6), nikdy 0.
+    """
+    return (target - current - 1) % len(COLORS) + 1
+
+
+def part1(program: str) -> int:
+    """Sečte vzdálenost, kterou robot ujede od červeného bodu podle programu."""
+    position = 0
+    total = 0
+    for color in program:
+        target = COLORS.index(color)
+        total += step(position, target)
+        position = target
+    return total
+
+
+def part2(program: str) -> int:
+    """Sečte vzdálenost pro program přeskládaný tak, aby každý krok vedl co nejdál.
+
+    V každém kroku se ze zbývajících písmen vybere to s největší vzdáleností (6, 5, … 1).
+    """
+    remaining = [program.count(color) for color in COLORS]
+    position = 0
+    total = 0
+    for _ in program:
+        # Vzdálenost d vede na barvu (position + d) % 6, zkoušíme od nejdelší.
+        for distance in range(len(COLORS), 0, -1):
+            target = (position + distance) % len(COLORS)
+            if remaining[target]:
+                remaining[target] -= 1
+                total += distance
+                position = target
+                break
+    return total
 
 
 def main() -> None:
